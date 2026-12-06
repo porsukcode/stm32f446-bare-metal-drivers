@@ -102,6 +102,50 @@ typedef struct
 }GPIO_TypeDef_t;
 
 
+/* RCC register map (RM0390, Section 6.3.28) */
+typedef struct
+{
+    volatile uint32_t CR;            				/* 0x00 - Clock control                       */
+    volatile uint32_t PLLCFGR;      			    /* 0x04 - PLL configuration                   */
+    volatile uint32_t CFGR;         			    /* 0x08 - Clock configuration                 */
+    volatile uint32_t CIR;           				/* 0x0C - Clock interrupt                     */
+    volatile uint32_t AHB1RSTR;      				/* 0x10 - AHB1 peripheral reset               */
+    volatile uint32_t AHB2RSTR;      				/* 0x14 - AHB2 peripheral reset               */
+    volatile uint32_t AHB3RSTR;      				/* 0x18 - AHB3 peripheral reset               */
+    volatile uint32_t RESERVED0;     				/* 0x1C - Reserved                            */
+    volatile uint32_t APB1RSTR;      				/* 0x20 - APB1 peripheral reset               */
+    volatile uint32_t APB2RSTR;      				/* 0x24 - APB2 peripheral reset               */
+    volatile uint32_t RESERVED1;     				/* 0x28 - Reserved                            */
+    volatile uint32_t RESERVED2;     				/* 0x2C - Reserved                            */
+    volatile uint32_t AHB1ENR;       				/* 0x30 - AHB1 peripheral clock enable        */
+    volatile uint32_t AHB2ENR;       				/* 0x34 - AHB2 peripheral clock enable        */
+    volatile uint32_t AHB3ENR;       				/* 0x38 - AHB3 peripheral clock enable        */
+    volatile uint32_t RESERVED3;     				/* 0x3C - Reserved                            */
+    volatile uint32_t APB1ENR;       				/* 0x40 - APB1 peripheral clock enable        */
+    volatile uint32_t APB2ENR;       				/* 0x44 - APB2 peripheral clock enable        */
+    volatile uint32_t RESERVED4;     				/* 0x48 - Reserved                            */
+    volatile uint32_t RESERVED5;     				/* 0x4C - Reserved                            */
+    volatile uint32_t AHB1LPENR;     				/* 0x50 - AHB1 clock enable in low power mode */
+    volatile uint32_t AHB2LPENR;     				/* 0x54 - AHB2 clock enable in low power mode */
+    volatile uint32_t AHB3LPENR;     				/* 0x58 - AHB3 clock enable in low power mode */
+    volatile uint32_t RESERVED6;     				/* 0x5C - Reserved                            */
+    volatile uint32_t APB1LPENR;     				/* 0x60 - APB1 clock enable in low power mode */
+    volatile uint32_t APB2LPENR;     				/* 0x64 - APB2 clock enable in low power mode */
+    volatile uint32_t RESERVED7;     				/* 0x68 - Reserved                            */
+    volatile uint32_t RESERVED8;     				/* 0x6C - Reserved                            */
+    volatile uint32_t BDCR;          				/* 0x70 - Backup domain control               */
+    volatile uint32_t CSR;           				/* 0x74 - Clock control & status              */
+    volatile uint32_t RESERVED9;     				/* 0x78 - Reserved                            */
+    volatile uint32_t RESERVED10;    				/* 0x7C - Reserved                            */
+    volatile uint32_t SSCGR;         				/* 0x80 - Spread spectrum clock generation    */
+    volatile uint32_t PLLI2SCFGR;    				/* 0x84 - PLLI2S configuration                */
+    volatile uint32_t PLLSAICFGR;    				/* 0x88 - PLLSAI configuration                */
+    volatile uint32_t DCKCFGR;       				/* 0x8C - Dedicated clocks configuration      */
+    volatile uint32_t CKGATENR;      				/* 0x90 - Clocks gated enable                 */
+    volatile uint32_t DCKCFGR2;      				/* 0x94 - Dedicated clocks configuration 2    */
+} RCC_TypeDef_t;
+
+
 /******************************************************************
  * Peripheral Instances
  ******************************************************************/
@@ -115,7 +159,7 @@ typedef struct
 #define GPIOG 						((GPIO_TypeDef_t *)GPIOG_BASE_ADDR)
 #define GPIOH 						((GPIO_TypeDef_t *)GPIOH_BASE_ADDR)
 
-
+#define RCC							((RCC_TypeDef_t *)RCC_BASE_ADDR)
 
 
 
