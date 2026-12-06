@@ -6,6 +6,7 @@
  */
 
 #ifndef INC_STM32F446XX_H_
+#include <stdint.h>
 #define INC_STM32F446XX_H_
 
 
@@ -79,6 +80,41 @@
 #define SYSCFG_BASE_ADDR			(APB2_BASE_ADDR + 0x00003800U)			/*  SYSCFG Base Address    		*/
 
 #define EXTI_BASE_ADDR				(APB2_BASE_ADDR + 0x00003C00U)			/*  EXTI Base Address      		*/
+
+
+/******************************************************************
+ * Peripheral Register Definition Structures
+ ******************************************************************/
+
+/* GPIO register map (RM0390, Section 7.4.11) */
+typedef struct
+{
+	volatile uint32_t MODER;						/* 0x00 - Mode    						*/
+	volatile uint32_t OTYPER;						/* 0x04 - OTYPER    					*/
+	volatile uint32_t OSPEEDER;						/* 0x08	- OSPEEDER  					*/
+	volatile uint32_t PUPDR;						/* 0x0C	- PUPDR 						*/
+	volatile uint32_t IDR;							/* 0x10 - IDR 							*/
+	volatile uint32_t ODR;							/* 0x14	- ODR							*/
+	volatile uint32_t BSRR;							/* 0x18	- BSRR							*/
+	volatile uint32_t LCKR;							/* 0x1C	- LCKR							*/
+	volatile uint32_t AFR[2];						/* 0x20-0x24 - Alternate function (L/H) */
+
+}GPIO_TypeDef_t;
+
+
+/******************************************************************
+ * Peripheral Instances
+ ******************************************************************/
+
+#define GPIOA 						((GPIO_TypeDef_t *)GPIOA_BASE_ADDR)
+#define GPIOB 						((GPIO_TypeDef_t *)GPIOB_BASE_ADDR)
+#define GPIOC 						((GPIO_TypeDef_t *)GPIOC_BASE_ADDR)
+#define GPIOD 						((GPIO_TypeDef_t *)GPIOD_BASE_ADDR)
+#define GPIOE 						((GPIO_TypeDef_t *)GPIOE_BASE_ADDR)
+#define GPIOF 						((GPIO_TypeDef_t *)GPIOF_BASE_ADDR)
+#define GPIOG 						((GPIO_TypeDef_t *)GPIOG_BASE_ADDR)
+#define GPIOH 						((GPIO_TypeDef_t *)GPIOH_BASE_ADDR)
+
 
 
 
